@@ -1,0 +1,20 @@
+# core (all notebooks)
+numpy
+opencv-python
+matplotlib
+pandas
+tqdm
+torch
+torchvision
+
+# export, VAE check, LoRA training + generation (notebooks 01, 02, 04)
+datasets>=2.19
+diffusers>=0.30
+transformers>=4.40
+accelerate>=0.30
+peft>=0.11
+safetensors
+tensorboard
+
+# realism metrics (notebook 07)
+torchmetrics[image]>=1.4
