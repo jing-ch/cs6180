@@ -1,6 +1,6 @@
 # LoRA prototype: text-to-image generation of labelled SDT depth/thermal images
 
-A reduced version of `../prototype/`: **a LoRA fine-tune of Stable Diffusion 1.5 with label prompts, and no ControlNet.** It fits a Colab Pro budget (about 50–70 compute units on an A100 with the defaults; the speed hasn't been measured yet).
+**a LoRA fine-tune of Stable Diffusion 1.5 with label prompts and ControlNet.** 
 
 **Question answered here:** can a text-to-image model fine-tuned on SDT produce depth and thermal images that
 
@@ -9,7 +9,6 @@ A reduced version of `../prototype/`: **a LoRA fine-tune of Stable Diffusion 1.5
 
 The comparison points are the SDT renders themselves (upper bound) and plain SD 1.5 without the LoRA (zero-shot).
 
-**Not answered:** pose-conditioned vs. text-only generation. Generated images get only a pose-class label, no bounding box or silhouette; see `../doc/05_lora_only.md`.
 
 ## Layout
 
@@ -71,13 +70,3 @@ pip install -r requirements.txt
 
 Start Jupyter from `lora_prototype/notebooks/`. Notebook 04 is very slow on a Mac.
 
-## Status
-
-Written, with nothing trained and no notebook run. Checked without notebooks:
-
-- package imports
-- the reference-set export and read-back
-- a classifier forward pass
-- every notebook cell parses
-
-Not tested yet: everything needing `datasets`, `diffusers` or `torchmetrics` (not installed locally), and the training command in 04, which uses the argument names of the official `train_text_to_image_lora.py`.
